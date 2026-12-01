@@ -417,7 +417,7 @@ const CREST=`<svg viewBox="0 0 120 120" role="img" aria-label="Escudo de Popper 
  <text x="60" y="94" text-anchor="middle" font-family="Big Shoulders Display, Impact, sans-serif" font-weight="800" font-size="15" letter-spacing="3" fill="var(--accent)">FC</text>
 </svg>`;
 function renderCrest(){const c=$("#crest");const u=S.team.logo;
-  const src=u&&/^(\/_blob\/|https:\/\/)/.test(u)?u:"logo.png";
+  const src=u&&/^(\/_blob\/|https:\/\/|media\/|descargas\/)/.test(u)?u:"logo.png";
   if(c.dataset.src===src)return;c.dataset.src=src;
   c.innerHTML=`<img src="${esc(src)}" alt="Escudo de Popper FC">`;c.querySelector("img").onerror=()=>{c.innerHTML=CREST}}
 
@@ -538,7 +538,7 @@ function renderJornadas(){const fs=fixtures();const js=[...new Set(fs.map(f=>f.j
 function renderGallery(){const el=$("#gallery");const items=[...S.gallery.values()].sort((a,b)=>(b.at||0)-(a.at||0));
   $("#upload-btn").hidden=!S.assets||!S.db;
   if(!items.length){el.innerHTML=`<div class="empty" style="grid-column:1/-1">${S.assets?"Aún no hay fotos. Sube las del grupo de WhatsApp con «Subir fotos o vídeos».":"Aún no hay fotos en la galería."}</div>`;return}
-  el.innerHTML=items.filter(g=>/^(\/_blob\/|https:\/\/)/.test(g.url||"")).map(g=>{const vid=/^video\//.test(g.type||"");
+  el.innerHTML=items.filter(g=>/^(\/_blob\/|https:\/\/|media\/|descargas\/)/.test(g.url||"")).map(g=>{const vid=/^video\//.test(g.type||"");
     return `<button type="button" data-open="${esc(g.id)}" aria-label="${esc(g.caption||"Abrir")}">${vid?`<video src="${esc(g.url)}" muted preload="metadata"></video><span class="vid">VÍDEO</span>`:`<img src="${esc(g.url)}" alt="${esc(g.caption||"Foto del equipo")}" loading="lazy">`}${g.caption?`<span class="cap">${esc(g.caption)}</span>`:""}</button>`}).join("")}
 
 /* ---------- dialogs ---------- */
